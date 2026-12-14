@@ -1,0 +1,17 @@
+--- a/sys/arch/i386/stand/lib/getextmemx.c
++++ b/sys/arch/i386/stand/lib/getextmemx.c
+@@ -48,8 +48,12 @@
+ 	struct {
+ 		uint16_t len;
+ 		uint32_t dta[8];
+-		/* pad to 64 bytes - without this, machine would reset */
+-		uint8_t __pad[30];
++		/*
++		 * IBM PS/2 BIOS Interface Technical Reference, 2-IN15-34.
++		 * INT 15h, AH=C7h can return 0x42 bytes in addition to
++		 * the leading length word.  Allow 68 bytes in total.
++		 */
++		uint8_t __pad[34];
+ 	} __packed bufps2;
+ #endif
+ 

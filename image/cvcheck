@@ -1,0 +1,31 @@
+#!/bin/sh
+# Single-user smoke test for an expendable clone of the HD4 disk only.
+set -eu
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+cd /
+dmesg | grep -q 'ibmsc0: target mask 0x10, .*read/write'
+dmesg | grep -q 'scsibus0 at ibmsc0:'
+dmesg | grep -q 'sd0 at scsibus0 target 4 lun 0: <ZULUSCSI, HARDDRIVE'
+dmesg | grep -q "root on sd0a "
+cksum -c CHECK
+dest=/var/tmp/corvette-roundtrip
+case "${1:-}" in
+write)
+    test ! -e "$dest" && test ! -L "$dest" || exit 1
+    mount -u -w /dev/sd0a /
+    umask 077
+    mkdir "$dest"
+    cp /netbsd.plain "$dest/kernel"
+    sync
+    cmp /netbsd.plain "$dest/kernel"
+    echo 'Write and warm compare OK. Run /sbin/halt -p, then boot option 1 again.'
+    ;;
+verify)
+    cmp /netbsd.plain "$dest/kernel"
+    echo 'Cold compare PASS. Check dmesg for I/O errors before enabling multi-user.'
+    ;;
+*)
+    echo 'Usage: sh /cvcheck write | verify' >&2
+    exit 2
+    ;;
+esac

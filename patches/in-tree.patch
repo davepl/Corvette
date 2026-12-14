@@ -1,0 +1,32 @@
+--- a/sys/dev/mca/files.mca
++++ b/sys/dev/mca/files.mca
+@@ -63,3 +63,8 @@
+ device	tra:  ether, ifnet, arp, mb86950
+ attach	tra at mca with tra_mca
+ file	dev/mca/if_tra_mca.c		tra_mca
++
++# IBM SCSI-2 Fast/Wide Adapter/A
++device	ibmsc: scsi
++attach	ibmsc at mca
++file	dev/mca/ibmsc.c		ibmsc
+--- a/sys/arch/i386/conf/GENERIC
++++ b/sys/arch/i386/conf/GENERIC
+@@ -819,6 +819,7 @@
+ 
+ # MCA SCSI cards
+ aha*	at mca? slot ?			# Adaptec AHA-1640
++ibmsc*	at mca? slot ?			# IBM SCSI-2 Fast/Wide Adapter/A
+ 
+ # SCSI bus support
+ scsibus* at scsi?
+--- a/share/man/man4/Makefile
++++ b/share/man/man4/Makefile
+@@ -31,7 +31,7 @@
+ 	glxtphy.4 gpib.4 gpio.4 gpioirq.4 gpiolock.4 gpiopps.4 gpiopwm.4 \
+ 	gpiosim.4 gre.4 gphyter.4 gscan.4 gsip.4 \
+ 	hdaudio.4 hifn.4 hme.4 hpacel.4 hpqlb.4 hptide.4 hvn.4 hythygtemp.4 \
+-	iavf.4 ibmcd.4 ibmhawk.4 ichsmb.4 icmp.4 icp.4 icsphy.4 iee.4 \
++	iavf.4 ibmcd.4 ibmhawk.4 ibmsc.4 ichsmb.4 icmp.4 icp.4 icsphy.4 iee.4 \
+ 	ieee80211.4 ietp.4 ifmedia.4 \
+ 	igc.4 igmafb.4 igphy.4 igpio.4 igsfb.4 iha.4 \
+ 	ihidev.4 ihphy.4 iic.4 ims.4 inet.4 ikphy.4 inphy.4 intersil7170.4 \

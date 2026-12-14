@@ -1,0 +1,47 @@
+.\" SPDX-License-Identifier: BSD-2-Clause
+.\" Copyright (c) 2026 Plummer's Software LLC
+.Dd December 14, 2026
+.Dt IBMSC 4 i386
+.Os
+.Sh NAME
+.Nm ibmsc
+.Nd IBM Micro Channel SCSI-2 Fast/Wide Adapter/A
+.Sh SYNOPSIS
+.Cd "ibmsc* at mca? slot ?"
+.Cd "scsibus* at ibmsc?"
+.Sh DESCRIPTION
+The
+.Nm
+driver supports the IBM Corvette adapter with Micro Channel identifier
+0x8efc in locate mode.
+It reads the adapter port and SCSI ID from the programmable option select
+registers and assigns a logical device number to each supported target.
+Only fixed direct-access devices with 512-byte logical blocks are supported.
+.Pp
+The driver uses bus-master DMA with one permanently mapped low-memory
+buffer and polls for completion.
+Requests larger than the buffer are issued as multiple commands.
+The driver sends cache synchronization requests to the target.
+.Sh DIAGNOSTICS
+.Bl -tag -width indent
+.It Sy "controller not idle at handoff"
+Firmware left the adapter busy or an interrupt pending.
+.It Sy "unexpected ISR"
+The completion did not match the outstanding logical device or command.
+.It Sy "stopped"
+The driver could not establish command completion.
+The adapter remains offline and the DMA buffer is retained.
+Power cycle the system before further use and check the file system.
+.El
+.Sh SEE ALSO
+.Xr mca 4 ,
+.Xr scsibus 4 ,
+.Xr sd 4 ,
+.Xr bus_dma 9
+.Sh LIMITATIONS
+The driver supports a single bus, target IDs 0 through 7, LUN 0, and
+32-bit block addressing.
+It does not implement interrupt-driven operation, tagged queuing, hot
+removal or arbitrary SCSI pass-through.
+A timed-out write may have reached the medium.
+The module cannot be unloaded.
