@@ -10,10 +10,13 @@ read/write candidate. No upstream submission has been made.
   The earlier read-only driver attached as ibmsc0 at mca0, saw the
   ZuluSCSI disk at target 4 LUN 0, mounted sd0a as FFS and passed the
   on-disk checksum manifest in single-user mode. Preserve it for recovery.
-* Early boot resets were reproduced with a simulated extended BIOS C7
-  memory map. Keep the corrected loader. Keep fdc0 disabled on this
-  machine. The loader correction and floppy workaround are independent
-  of SCSI transfers.
+* The HD4 read/write module reached multi-user startup on the physical
+  machine after restoring the clean image and disabling synchronous SCSI
+  on the ZuluSCSI. Previously, 16 KiB writes failed at multiple LBAs.
+  A successful boot alone does not verify persistence or isolate the cause.
+* Keep the corrected /boot and the fdc0 workaround for this machine.
+  [Model 95 boot notes](MODEL95.md) describe the controlled comparisons
+  and the distinction between the tested binary and the source patch.
 * The native i386 compiler reproduced the old module byte for byte with the
   guest's installed headers supplemented by missing netbsd-11 headers.
   The new module built for both profiles. All HD4 imports resolve against

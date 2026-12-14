@@ -1,9 +1,13 @@
 # Corvette for NetBSD/i386
 
 An experimental SCSIPI host adapter driver for the IBM Micro Channel SCSI-2
-Fast/Wide Adapter/A, ID 0x8efc. The read-only predecessor booted a real IBM
-PS/2 Model 95. The read/write version is a **hardware qualification candidate**.
-Use a spare copy of the disk. See [HANDOFF.md](HANDOFF.md) for validation status.
+Fast/Wide Adapter/A, ID 0x8efc. The HD4 read/write profile reached multi-user
+startup on an IBM PS/2 Model 95 with a ZuluSCSI RP2040 in asynchronous mode.
+Hardware write qualification is still open. Use a disposable copy of the disk.
+
+Read the [Model 95 boot notes](MODEL95.md) before installing. They cover the
+i386 loader reset, the floppy controller hang and the separate SCSI write
+errors. See [HANDOFF.md](HANDOFF.md) for test coverage and remaining work.
 
 ## Design
 
@@ -55,6 +59,10 @@ The public repository contains no disk images, installed OS or credentials.
 image/install.sh expects a separate, mounted, disposable clone of the earlier
 read-only HD4 image with its repaired loader, original module, uncompressed
 LEGACY kernel and valid CHECK manifest. Run it on the builder only.
+It does not rebuild /boot or change the ZuluSCSI SD card. For the tested
+setup, merge [the asynchronous setting](image/zuluscsi.ini.example) into
+zuluscsi.ini on the SD card before allowing writes. It affects all emulated
+targets on that board.
 
     sh image/install.sh /mnt /absolute/path/to/ibmsc.kmod
 
